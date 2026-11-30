@@ -1,0 +1,141 @@
+/* Phase 2: Desktop Interaction, Native Context Menu Suppression & Mobile Desktop Mode */
+
+html,
+body {
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  padding: 0;
+  overflow: hidden !important;
+  overflow-x: hidden !important;
+  overscroll-behavior: none !important;
+  touch-action: manipulation;
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+  -webkit-user-select: none;
+  user-select: none;
+  -webkit-touch-callout: none;
+}
+
+#root {
+  position: fixed;
+  top: 0;
+  left: 0;
+  overflow: hidden;
+  overscroll-behavior: none;
+  touch-action: manipulation;
+  -webkit-user-select: none;
+  user-select: none;
+  -webkit-touch-callout: none;
+}
+
+/* Restore normal text selection & native editing menu inside legitimate editors/viewers */
+input,
+textarea,
+[contenteditable='true'],
+[contenteditable=''],
+.select-text,
+.select-text *,
+[data-allow-native-context],
+[data-allow-native-context] * {
+  -webkit-user-select: text !important;
+  user-select: text !important;
+  -webkit-touch-callout: default !important;
+  touch-action: manipulation;
+}
+
+/* Prevent iOS/mobile browser auto-zoom without altering desktop appearance */
+@media (pointer: coarse) {
+  input:not([type='range']):not([type='checkbox']):not([type='radio']),
+  textarea,
+  select {
+    font-size: max(16px, 1em);
+  }
+}
+
+/* Prevent accidental browser image drag ghosting */
+#root img {
+  -webkit-user-drag: none;
+  user-drag: none;
+}
+
+/* Allow vertical/pan scrolling inside scrollable app containers while keeping page locked */
+.overflow-y-auto,
+.overflow-auto,
+.overflow-x-auto,
+[data-scroll] {
+  touch-action: pan-x pan-y;
+  -webkit-overflow-scrolling: touch;
+}
+
+/* Disable expensive transitions during active window/icon dragging or resizing for 60 FPS */
+.window-interacting {
+  transition: none !important;
+  will-change: transform, width, height !important;
+}
+
+.icon-interacting {
+  transition: none !important;
+  will-change: transform !important;
+}
+
+/* Dedicated PDF & HTML Sandbox Viewer styles */
+.vfs-viewer-shell {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background: var(--window-bg);
+}
+
+.vfs-viewer-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  min-height: 40px;
+  padding: 6px 10px;
+  border-bottom: 1px solid var(--separator);
+  background: var(--window-bg);
+  flex-wrap: wrap;
+}
+
+.vfs-viewer-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  height: 26px;
+  padding: 0 9px;
+  border-radius: 6px;
+  border: 0.5px solid var(--separator);
+  background: var(--control-bg);
+  color: var(--label);
+  font-size: 11.5px;
+  font-weight: 500;
+  cursor: pointer;
+}
+
+.vfs-viewer-btn:hover:not(:disabled) {
+  filter: brightness(0.96);
+}
+
+.vfs-viewer-btn:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+.vfs-viewer-input {
+  height: 26px;
+  padding: 0 8px;
+  border-radius: 6px;
+  border: 0.5px solid var(--separator);
+  background: var(--control-bg);
+  color: var(--label);
+  font-size: 11.5px;
+  outline: none;
+}
+
+.vfs-viewer-input:focus {
+  box-shadow: 0 0 0 2px var(--focus-ring);
+}
